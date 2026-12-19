@@ -32,6 +32,10 @@ echo ""
 echo "Paste the content for chain.pem, then press Enter and Ctrl+D:"
 cat > "$TARGET_DIR/chain.pem"
 
+# Combine cert.pem and chain.pem into fullchain.pem
+cat "$TARGET_DIR/cert.pem" "$TARGET_DIR/chain.pem" > "$TARGET_DIR/fullchain.pem"
+echo "Created fullchain.pem."
+
 # Get encrypted privkey.pem content into a temporary file
 TMP_KEY=$(mktemp)
 trap 'rm -f "$TMP_KEY"' EXIT
@@ -51,8 +55,8 @@ else
     exit 1
 fi
 
-# 3. Set chmod 600 on all three files
-chmod 600 "$TARGET_DIR/cert.pem" "$TARGET_DIR/chain.pem" "$TARGET_DIR/privkey.pem"
+# 3. Set chmod 600 on all four files
+chmod 600 "$TARGET_DIR/cert.pem" "$TARGET_DIR/chain.pem" "$TARGET_DIR/fullchain.pem" "$TARGET_DIR/privkey.pem"
 
 echo ""
 echo "Done! Files created with 600 permissions:"
